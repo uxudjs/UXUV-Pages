@@ -1153,9 +1153,10 @@ html[data-theme="dark"] .import-tabs button[aria-selected="true"] { color: #74a7
   top: var(--shell-edge-inset);
   right: var(--shell-edge-inset);
   display: inline-flex;
-  min-height: 44px;
+  min-width: 56px;
+  min-height: 36px;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-full);
   background-color: var(--glass-regular-bg);
@@ -1165,15 +1166,13 @@ html[data-theme="dark"] .import-tabs button[aria-selected="true"] { color: #74a7
   box-shadow: var(--glass-regular-shadow);
   -webkit-backdrop-filter: var(--glass-regular-filter);
   backdrop-filter: var(--glass-regular-filter);
-  font-size: .75rem;
-  max-width: 34vw;
+  font-size: .6875rem;
+  max-width: 68px;
   overflow: hidden;
   white-space: nowrap;
 }
-.app-update-trigger > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+.app-update-trigger > span { overflow: hidden; text-overflow: ellipsis; }
 .app-update-trigger[data-update-status="update-available"] { border-color: #60a5fa; background-color: rgb(29 78 216 / 78%); background-image: var(--glass-regular-sheen); color: #fff; }
-.app-update-trigger[data-update-status="update-available"] > span:first-child { background: #dbeafe; }
-.app-update-trigger[data-update-status="check-failed"] > span:first-child { background: #b45309; }
 .app-update-backdrop { position: fixed; z-index: 3200; inset: 0; border: 0; border-radius: 0; background: rgb(15 23 42 / 52%); }
 .app-update-dialog {
   position: fixed;
@@ -2129,6 +2128,17 @@ html[data-theme="dark"] .search-history-header button { color: #74a7ff; }
   background: var(--glass-bg);
   box-shadow: var(--shadow-sm);
   padding: 13px 24px;
+}
+
+@media (min-width: 1440px) {
+  .app-update-trigger[data-content-navigation="true"] {
+    top: calc(var(--shell-edge-inset) + var(--control-hit-size) + .5rem + 23px);
+  }
+
+  .content-nav-glass {
+    margin-right: calc(68px + 12px);
+    margin-left: auto;
+  }
 }
 
 .content-nav a {
@@ -4880,7 +4890,6 @@ body.player-web-fullscreen-open {
 .nav-icon,
 .theme-switcher button,
 .locale-control select,
-.app-update-trigger,
 .sync-status button,
 .back-to-top,
 .favorites-sidebar-toggle,

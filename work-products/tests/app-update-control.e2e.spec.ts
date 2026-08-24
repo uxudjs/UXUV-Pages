@@ -150,8 +150,8 @@ test.describe("global app update control", () => {
       .toBe("const WORKER_VERSION = '1.1.0';\n");
   });
 
-  test("renders one non-overlapping entry on all seven routes and four breakpoints", async ({ page }) => {
-    await mockWorker(page.context());
+  test("renders one non-overlapping entry across routes and responsive breakpoints", async ({ page }) => {
+    const worker = await mockWorker(page.context());
     const routes = ["./", "./favorites/", "./player/?id=movie-1&source=source-a&title=Movie",
       "./premium/", "./premium/favorites/", "./premium/settings/", "./settings/"];
     for (const route of routes) {
@@ -169,7 +169,7 @@ test.describe("global app update control", () => {
       });
       expect(overlaps).toEqual([]);
     }
-    for (const width of [320, 768, 1024, 1440]) {
+    for (const width of [320, 768, 1024]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("./");
       await page.addStyleTag({ content: "html{font-size:200%}" });
@@ -183,6 +183,42 @@ test.describe("global app update control", () => {
       expect(triggerBox!.y + triggerBox!.height).toBeLessThanOrEqual(navBox!.y);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
+
+    worker.setStatus("up-to-date");
+    await page.evaluate(() => sessionStorage.removeItem("uxuv-app-update:v1:update-viewer"));
+    for (const width of [1440, 1600, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const colorScheme of ["dark", "light"] as const) {
+        await page.emulateMedia({ colorScheme });
+        await page.goto("./");
+        const trigger = page.locator(".app-update-trigger");
+        const nav = page.locator(".content-nav-glass");
+        await expect(trigger).toHaveAttribute("data-update-status", "up-to-date");
+        await expect(trigger.locator("span")).toHaveCount(1);
+        await expect(trigger.locator('span[aria-hidden="true"]')).toHaveCount(0);
+        const [triggerBox, navBox] = await Promise.all([trigger.boundingBox(), nav.boundingBox()]);
+        expect(triggerBox).not.toBeNull();
+        expect(navBox).not.toBeNull();
+        const gap = triggerBox!.x - (navBox!.x + navBox!.width);
+        const centerDelta = Math.abs(
+          triggerBox!.y + triggerBox!.height / 2 - (navBox!.y + navBox!.height / 2),
+        );
+        const rightInset = width - triggerBox!.x - triggerBox!.width;
+        expect(gap).toBeGreaterThanOrEqual(12);
+        expect(gap).toBeLessThanOrEqual(24);
+        expect(centerDelta).toBeLessThanOrEqual(2);
+        expect(rightInset).toBeGreaterThanOrEqual(14);
+        expect(rightInset).toBeLessThanOrEqual(18);
+        expect(triggerBox!.height).toBeGreaterThanOrEqual(35.5);
+        expect(triggerBox!.height).toBeLessThanOrEqual(36.5);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+    }
+
+    await page.goto("./");
+    await expect(page.locator(".app-update-trigger")).toHaveAttribute("data-content-navigation", "true");
+    await page.goto("./settings/");
+    await expect(page.locator(".app-update-trigger")).toHaveAttribute("data-content-navigation", "false");
   });
 
   test("does not mount or check for updates before authentication", async ({ page }) => {

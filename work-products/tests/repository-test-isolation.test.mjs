@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
@@ -26,4 +27,33 @@ test("the repository test gate is self-contained in an isolated checkout", () =>
 
   assert.ok(activeTests.includes(testPath), `${testPath} must run in npm test`);
   assert.deepEqual(violations, [], "active Node and Playwright tests must not read outside the repository checkout");
+});
+
+test("Git excludes local execution baseline snapshots", () => {
+  const gitignore = readFileSync(join(root, ".gitignore"), "utf8");
+
+  assert.match(gitignore, /^work-products\/debug\/execution-baselines\/$/m);
+});
+
+test("the lint gate ignores UXUCode debug snapshots", () => {
+  const debugRoot = join(root, "work-products/debug");
+  const debugRootExisted = existsSync(debugRoot);
+  mkdirSync(debugRoot, { recursive: true });
+  const fixtureRoot = mkdtempSync(join(debugRoot, "eslint-ignore-"));
+  const fixturePath = join(fixtureRoot, "snapshot/.next/server/generated.js");
+  mkdirSync(dirname(fixturePath), { recursive: true });
+  writeFileSync(fixturePath, "module.exports = ;\n", "utf8");
+
+  try {
+    const result = spawnSync(
+      process.execPath,
+      [join(root, "node_modules/eslint/bin/eslint.js"), "--no-warn-ignored", relative(root, fixturePath)],
+      { cwd: root, encoding: "utf8" },
+    );
+
+    assert.equal(result.status, 0, [result.stdout, result.stderr].filter(Boolean).join("\n"));
+  } finally {
+    rmSync(fixtureRoot, { recursive: true, force: true });
+    if (!debugRootExisted) rmdirSync(debugRoot);
+  }
 });

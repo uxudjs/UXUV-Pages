@@ -16,21 +16,21 @@ test("advances the current candidate without storing versioned releases in the s
   const staticServer = read("work-products/tests/static-server.mjs");
   const gitignore = read(".gitignore");
 
-  assert.equal(packageJson.version, "0.3.0");
-  assert.equal(packageLock.version, "0.3.0");
-  assert.equal(packageLock.packages[""].version, "0.3.0");
+  assert.equal(packageJson.version, "0.3.1");
+  assert.equal(packageLock.version, "0.3.1");
+  assert.equal(packageLock.packages[""].version, "0.3.1");
   assert.match(gitignore, /^release\/$/m);
   assert.doesNotMatch(nextConfig, /basePath\s*:/);
-  assert.match(nextConfig, /generateBuildId:\s*async\s*\(\)\s*=>\s*["']uxuv-pages-0\.3\.0["']/);
-  assert.doesNotMatch(nextConfig, /UXUV-Pages\/(?:0\.3\.0|main|master|latest)/i);
+  assert.match(nextConfig, /generateBuildId:\s*async\s*\(\)\s*=>\s*["']uxuv-pages-0\.3\.1["']/);
+  assert.doesNotMatch(nextConfig, /UXUV-Pages\/(?:0\.3\.1|main|master|latest)/i);
   assert.match(playwrightConfig, /baseURL = `http:\/\/127\.0\.0\.1:\$\{port\}\/?`/);
   assert.match(visualPlaywrightConfig, /baseURL = `http:\/\/127\.0\.0\.1:\$\{port\}\/?`/);
   assert.match(section21PlaywrightConfig, /baseURL = `http:\/\/127\.0\.0\.1:\$\{port\}\/?`/);
   assert.match(staticServer, /githubPagesBasePath = ["']\/UXUV-Pages["']/);
   assert.match(staticServer, /github-pages\.html/);
   assert.doesNotMatch(staticServer, /pathname\.slice\(githubPagesBasePath\.length\)/);
-  assert.doesNotMatch(playwrightConfig, /UXUV-Pages\/(?:0\.3\.0|main|master|latest)/i);
-  assert.doesNotMatch(visualPlaywrightConfig, /UXUV-Pages\/(?:0\.3\.0|main|master|latest)/i);
+  assert.doesNotMatch(playwrightConfig, /UXUV-Pages\/(?:0\.3\.1|main|master|latest)/i);
+  assert.doesNotMatch(visualPlaywrightConfig, /UXUV-Pages\/(?:0\.3\.1|main|master|latest)/i);
 });
 
 test("removes the custom commit-SHA release identity helper", () => {

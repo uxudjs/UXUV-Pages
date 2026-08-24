@@ -77,10 +77,10 @@ test("builds one current release manifest without commit, SHA, or SRI identity f
   assert.deepEqual(readFileSync(firstResult.manifestPath), readFileSync(secondResult.manifestPath));
 });
 
-test("CLI release identity stays synchronized with Pages 0.3.0 and Worker API 2", () => {
+test("CLI release identity stays synchronized with Pages 0.3.1 and Worker API 2", () => {
   const script = readFileSync(join(root, "scripts/build-release.mjs"), "utf8");
   const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  assert.equal(packageJson.version, "0.3.0");
+  assert.equal(packageJson.version, "0.3.1");
   assert.match(script, /version:\s*packageJson\.version/);
   assert.match(script, /apiContract:\s*2/);
   assert.match(script, /workerRange:\s*["']>=2\.0\.0 <3\.0\.0["']/);

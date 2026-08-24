@@ -4,6 +4,7 @@ out/
 release/
 work-products/tests/work/
 work-products/tests/artifacts/
+work-products/debug/execution-baselines/
 
 .env*
 !.env.example

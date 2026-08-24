@@ -2,6 +2,7 @@
 
 import { Download, ExternalLink, RefreshCw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/LocaleProvider";
 import { Icon } from "@/components/ui/Icon";
 import { useDialogFocusTrap } from "@/lib/hooks/useDialogFocusTrap";
@@ -120,7 +121,9 @@ async function writeClipboard(text: string): Promise<void> {
 export function AppUpdateControl() {
   const auth = useAuth();
   const { locale } = useLocale();
+  const pathname = usePathname();
   const copy = COPY[locale];
+  const contentNavigationRoute = /^(?:\/|\/favorites\/?|\/premium(?:\/favorites)?\/?)$/.test(pathname);
   const [result, setResult] = useState<UpdateResult>({ status: "loading" });
   const [open, setOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
@@ -155,6 +158,7 @@ export function AppUpdateControl() {
 
   const statusLabel = result.status === "loading" ? copy.loading : result.status === "update-available" ? copy.available
     : result.status === "ahead-of-remote" ? copy.ahead : result.status === "check-failed" ? copy.failed : copy.updated;
+  const triggerLabel = result.status === "update-available" ? copy.available : result.currentVersion ?? statusLabel;
   const canCopy = result.copy?.available === true && (result.status === "update-available" || result.status === "up-to-date");
   const checkedAt = result.checkedAt && !Number.isNaN(Date.parse(result.checkedAt))
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(result.checkedAt)) : null;
@@ -174,10 +178,10 @@ export function AppUpdateControl() {
   };
 
   return <>
-    <button ref={triggerRef} className="app-update-trigger app-update-corner" data-update-status={result.status} type="button" data-focusable
-      aria-label={copy.open} onClick={() => setOpen(true)}>
-      <span aria-hidden="true" />
-      <span>{result.status === "update-available" ? copy.available : result.currentVersion ?? statusLabel}</span>
+    <button ref={triggerRef} className="app-update-trigger app-update-corner" data-update-status={result.status}
+      data-content-navigation={contentNavigationRoute} type="button" data-focusable
+      aria-label={`${copy.open}: ${triggerLabel}`} title={triggerLabel} onClick={() => setOpen(true)}>
+      <span>{triggerLabel}</span>
     </button>
     {open && <>
       <button className="app-update-backdrop" type="button" aria-label={copy.close} onClick={close} />

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pagesVersion": "0.3.0",
+  "pagesVersion": "0.3.1",
   "apiContract": 2,
   "workerRange": ">=2.0.0 <3.0.0",
   "routes": {
@@ -57,10 +57,6 @@
       "path": "_next/static/chunks/11_udtnspxfww.js",
       "contentType": "text/javascript; charset=utf-8"
     },
-    "/_next/static/chunks/1kgtby4lz7eq4.css": {
-      "path": "_next/static/chunks/1kgtby4lz7eq4.css",
-      "contentType": "text/css; charset=utf-8"
-    },
     "/_next/static/chunks/1ssmuhbd87suo.js": {
       "path": "_next/static/chunks/1ssmuhbd87suo.js",
       "contentType": "text/javascript; charset=utf-8"
@@ -89,6 +85,10 @@
       "path": "_next/static/chunks/2czzi5yvf866d.js",
       "contentType": "text/javascript; charset=utf-8"
     },
+    "/_next/static/chunks/2hyybqlnee8bh.js": {
+      "path": "_next/static/chunks/2hyybqlnee8bh.js",
+      "contentType": "text/javascript; charset=utf-8"
+    },
     "/_next/static/chunks/2i51e627rllld.js": {
       "path": "_next/static/chunks/2i51e627rllld.js",
       "contentType": "text/javascript; charset=utf-8"
@@ -96,6 +96,10 @@
     "/_next/static/chunks/2p8i5o-86za61.js": {
       "path": "_next/static/chunks/2p8i5o-86za61.js",
       "contentType": "text/javascript; charset=utf-8"
+    },
+    "/_next/static/chunks/2xbokrjookg5j.css": {
+      "path": "_next/static/chunks/2xbokrjookg5j.css",
+      "contentType": "text/css; charset=utf-8"
     },
     "/_next/static/chunks/3815a1d9ixv96.js": {
       "path": "_next/static/chunks/3815a1d9ixv96.js",
@@ -109,10 +113,6 @@
       "path": "_next/static/chunks/3mc6dra1m0098.js",
       "contentType": "text/javascript; charset=utf-8"
     },
-    "/_next/static/chunks/40929w55p_ync.js": {
-      "path": "_next/static/chunks/40929w55p_ync.js",
-      "contentType": "text/javascript; charset=utf-8"
-    },
     "/_next/static/chunks/4542h4-u6s45m.js": {
       "path": "_next/static/chunks/4542h4-u6s45m.js",
       "contentType": "text/javascript; charset=utf-8"
@@ -121,16 +121,16 @@
       "path": "_next/static/chunks/turbopack-13iajcp7n9x_0.js",
       "contentType": "text/javascript; charset=utf-8"
     },
-    "/_next/static/uxuv-pages-0.3.0/_buildManifest.js": {
-      "path": "_next/static/uxuv-pages-0.3.0/_buildManifest.js",
+    "/_next/static/uxuv-pages-0.3.1/_buildManifest.js": {
+      "path": "_next/static/uxuv-pages-0.3.1/_buildManifest.js",
       "contentType": "text/javascript; charset=utf-8"
     },
-    "/_next/static/uxuv-pages-0.3.0/_clientMiddlewareManifest.js": {
-      "path": "_next/static/uxuv-pages-0.3.0/_clientMiddlewareManifest.js",
+    "/_next/static/uxuv-pages-0.3.1/_clientMiddlewareManifest.js": {
+      "path": "_next/static/uxuv-pages-0.3.1/_clientMiddlewareManifest.js",
       "contentType": "text/javascript; charset=utf-8"
     },
-    "/_next/static/uxuv-pages-0.3.0/_ssgManifest.js": {
-      "path": "_next/static/uxuv-pages-0.3.0/_ssgManifest.js",
+    "/_next/static/uxuv-pages-0.3.1/_ssgManifest.js": {
+      "path": "_next/static/uxuv-pages-0.3.1/_ssgManifest.js",
       "contentType": "text/javascript; charset=utf-8"
     },
     "/_not-found/__next._full.txt": {

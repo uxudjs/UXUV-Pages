@@ -46,8 +46,12 @@ test("publishes public guidance at the Project Pages root and Worker assets at o
   const pagesCheckout = workflow.indexOf("ref: gh-pages");
   const artifactUpload = workflow.indexOf("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02");
 
-  assert.match(workflow, /^on:\s*\r?\n\s+push:\s*\r?\n\s+branches:\s*\["main"\]\s*\r?\n\s+workflow_dispatch:\s*\{\}/m);
-  assert.match(workflow, /^concurrency:\s*\r?\n\s+group:\s*uxuv-pages-production\s*\r?\n\s+cancel-in-progress:\s*true/m);
+  assert.match(workflow, /^on:\s*\r?\n  workflow_dispatch:$/m);
+  assert.doesNotMatch(workflow, /^  (push|pull_request|schedule|workflow_run):/m);
+  assert.match(workflow, /confirm_publish:[\s\S]+?type: boolean\s+required: true\s+default: false/);
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main' && inputs\.confirm_publish/);
+  assert.match(workflow, /^concurrency:\s*\r?\n\s+group:\s*uxuv-pages-production\s*\r?\n\s+cancel-in-progress:\s*false/m);
+  assert.match(workflow.slice(0, staticBuild), /persist-credentials: false/);
   assert.doesNotMatch(workflow, /expectedCommit|EXPECTED_COMMIT|GITHUB_SHA|verify-release-identity/i);
   assert.doesNotMatch(workflow, /\bsecrets\./i);
   assert.doesNotMatch(workflow, /^\s{2}pull_request:/m);

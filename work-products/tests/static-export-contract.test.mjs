@@ -39,7 +39,7 @@ test("defines a reproducible Next.js static-export toolchain", () => {
   assert.equal(packageJson.scripts["release:build"], "node scripts/build-release.mjs");
   assert.equal(packageJson.scripts.lint, "eslint");
   assert.equal(packageJson.scripts.build, "next build && node scripts/transpile-client-assets.mjs out/_next/static");
-  assert.equal(packageJson.dependencies.next, "16.3.0");
+  assert.equal(packageJson.dependencies.next, "16.5.3");
   assert.match(nextConfig, /output:\s*["']export["']/);
   assert.match(nextConfig, /unoptimized:\s*true/);
 });
@@ -52,8 +52,8 @@ test("pins only the KVideo browser dependencies needed by later UI slices", () =
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "lucide-react": "0.577.0",
-    "opencc-js": "1.0.5",
-    "zustand": "5.0.12",
+    "opencc-js": "1.4.2",
+    "zustand": "5.1.0",
   };
 
   for (const [name, version] of Object.entries(expectedDependencies)) {
